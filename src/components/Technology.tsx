@@ -1,4 +1,4 @@
-import { config } from '../config'
+import { asset, config } from '../config'
 import { technology } from '../content'
 import { useCanvas, useReducedMotion, type Draw } from '../lib/hooks'
 import { Eyebrow } from './ui'
@@ -53,7 +53,7 @@ export function Technology() {
         <div className="mt-12 grid gap-10 md:mt-16 lg:grid-cols-[7fr_5fr] lg:gap-16">
           <div data-reveal className="relative aspect-video overflow-hidden rounded-2xl border border-line bg-[#03050a]">
             {config.trackingVideo
-              ? <video src={config.trackingVideo} className="size-full object-cover" autoPlay={!reduced} controls={reduced} muted loop playsInline preload="metadata" aria-label="KyberComm prototype tracking a satellite" />
+              ? <video src={asset(config.trackingVideo)} className="size-full object-cover" autoPlay={!reduced} controls={reduced} muted loop playsInline preload="metadata" aria-label="KyberComm prototype tracking a satellite" />
               : <TrackingIllustration />}
           </div>
           <div className="flex flex-col justify-between gap-8">

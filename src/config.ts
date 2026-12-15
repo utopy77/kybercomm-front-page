@@ -1,3 +1,6 @@
+/** Turns a path inside public/ into a URL that also works in a subfolder. */
+export const asset = (path: string) => import.meta.env.BASE_URL + path.replace(/^\//, '')
+
 /** Values to fill in before launch. */
 export const config = {
   /** The contact form opens an email to this address. */

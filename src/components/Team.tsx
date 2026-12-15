@@ -1,3 +1,4 @@
+import { asset } from '../config'
 import { team } from '../content'
 import { Eyebrow } from './ui'
 
@@ -14,7 +15,7 @@ export function Team() {
           {team.people.map((p) => (
             <li data-reveal key={p.name}>
               {p.photo
-                ? <img src={p.photo} alt={p.name} loading="lazy" className="aspect-[5/4] w-full rounded-2xl object-cover" />
+                ? <img src={asset(p.photo)} alt={p.name} loading="lazy" className="aspect-[5/4] w-full rounded-2xl object-cover" />
                 : (
                   <div aria-hidden className="grid aspect-[5/4] place-items-center rounded-2xl border border-line bg-[radial-gradient(circle_at_50%_130%,#1a3a78,var(--color-deep)_62%)]">
                     <span className="text-6xl font-medium tracking-[-0.05em] text-ink/80">{p.initials}</span>
