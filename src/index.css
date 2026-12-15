@@ -1,0 +1,63 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-void: #05070d;
+  --color-deep: #0a1120;
+  --color-ink: #e8ecf2;
+  --color-mute: #98a2b5;
+  --color-line: rgb(255 255 255 / 0.09);
+  --color-laser: #3cff6b;
+  --color-amber: #ffb547;
+  --font-sans: 'Geist Variable', system-ui, sans-serif;
+  --font-mono: 'Geist Mono Variable', ui-monospace, monospace;
+}
+
+@layer base {
+  html { background: var(--color-void); color-scheme: dark; }
+  body { @apply bg-void text-ink font-sans antialiased; overflow-x: clip; }
+  section[id] { scroll-margin-top: 4rem; }
+  :focus-visible { outline: 2px solid var(--color-laser); outline-offset: 4px; border-radius: 4px; }
+  ::selection { background: rgb(60 255 107 / 0.28); }
+  h1, h2, h3 { text-wrap: balance; }
+  p { text-wrap: pretty; }
+}
+
+@utility wrap { @apply mx-auto w-full max-w-[1240px] px-5 sm:px-8; }
+@utility section { @apply py-24 md:py-36; }
+@utility label { @apply font-mono text-[11px] uppercase tracking-[0.14em]; }
+@utility h2 { @apply text-[clamp(2.1rem,4.6vw,3.9rem)] font-semibold leading-[1.04] tracking-[-0.035em]; }
+@utility h3 { @apply text-lg font-medium tracking-[-0.01em]; }
+@utility lead { @apply text-mute text-[1.05rem] leading-relaxed md:text-lg; }
+
+/* Film grain over the whole page */
+.grain::after {
+  content: ''; position: fixed; inset: 0; z-index: 60; pointer-events: none; opacity: 0.03;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Shown until the 3D scene is ready, and kept if WebGL is missing */
+.planet-poster {
+  background:
+    radial-gradient(circle at 73% 122%, #081226 0 58vh, #2f6ad0 58.4vh, rgb(40 96 205 / 0.34) 60vh, rgb(30 70 160 / 0.1) 70vh, transparent 84vh);
+}
+
+.pill {
+  @apply inline-flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-full border border-laser/60 px-5 text-sm font-medium text-ink transition-colors duration-200;
+}
+.pill:hover { @apply border-laser bg-laser text-void; }
+
+.field { @apply w-full rounded-lg border border-white/15 bg-void/60 px-4 py-3 text-base text-ink transition-colors; }
+.field:hover { @apply border-white/30; }
+.field:focus { outline: 2px solid var(--color-laser); outline-offset: 0; }
+
+/* Cloud crossing the beam */
+.cloud-puff { position: absolute; border-radius: 999px; background: #6f82a3; filter: blur(34px); }
+@keyframes cloud-cross { from { transform: translateX(-45vw); } to { transform: translateX(110vw); } }
+@keyframes beam-cut { 0%, 53%, 78%, 100% { opacity: 1; } 58%, 73% { opacity: 0.08; } }
+.cloud-cross { animation: cloud-cross 16s linear infinite; }
+.beam-cut { animation: beam-cut 16s linear infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .cloud-cross { animation: none; transform: translateX(42vw); }
+  .beam-cut { animation: none; opacity: 0.12; }
+}
